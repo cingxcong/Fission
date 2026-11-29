@@ -9,6 +9,19 @@ on:
       version:
         required: true
         type: string
+  # Fork-only convenience trigger for building an Android artifact without
+  # going through the full release-PR/tag gates.
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: 'Commit SHA to build (default: the dispatched ref)'
+        required: false
+        default: ''
+        type: string
+      version:
+        description: 'SemVer build tag, e.g. v0.4.0-android.1'
+        required: true
+        type: string
 
 permissions:
   contents: read
